@@ -85,7 +85,7 @@ h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 @media(min-width:761px){.hero{grid-template-rows:minmax(0,1fr) auto minmax(130px,.55fr)}.copy{padding-top:20px}.scene{align-self:center}.hero:has(.city[hidden]) .copy,.hero:has(.city[hidden]) .actions{transform:translateY(30px)}}
-.city{align-self:start}.city button{color:var(--gold);padding:10px}#destination{max-width:410px}#destination h2{font-size:28px;margin:0 0 6px}#destination .aqlist{display:grid;gap:0;margin-bottom:0;color:var(--foreground)}#destination .aqlist span{padding:10px 0;border-top:1px solid var(--rule)}@media(min-width:761px){.hero{grid-template-rows:auto auto auto;align-content:center}}</style></head>
+.city{align-self:start}.city button{color:var(--gold);padding:10px}#destination{max-width:410px}#destination h2{font-size:28px;margin:0 0 6px}#destination .aqlist{display:grid;gap:0;margin-bottom:0;color:var(--foreground)}#destination .aqlist span{padding:10px 0;border-top:1px solid var(--rule)}@media(min-width:761px){.hero{grid-template-rows:auto auto auto;align-content:center}}h1 em{font:500 .59em/1.6 SimSun,serif;margin-top:12px}h1 small{display:block;font:italic .42em Georgia,serif;letter-spacing:.035em;color:#ffdb91}#play{font-size:14px;color:#ffde99;border:1px solid #ffde9960;border-radius:26px;padding:7px 13px;white-space:nowrap}#card:before{content:"❄　✦　❄";display:block;color:#a72e2e;font-size:23px;margin-bottom:8px}#card h2{color:#8c3025}@media(max-width:450px){.brand span{display:none}h1 em{margin-top:3px}#card h2{font-size:20px}}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="spark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.35"><path id="arm" d="M20 1v38M14 6l6 6 6-6M14 34l6-6 6 6"/><use href="#arm" transform="rotate(60 20 20)"/><use href="#arm" transform="rotate(120 20 20)"/></g></symbol>
@@ -93,11 +93,11 @@ h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px
 </defs></svg>
 <main id="aq26">
 <header><div class="brand"><svg><use href="#spark"/></svg>安庆一中<span>2026 届 10 班</span></div>
-<nav><button id="play" title="选择本机音乐循环播放">♪ 选配乐</button><input hidden type="file" id="pick" accept="audio/*"><audio id="music" loop></audio><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
+<nav><button id="play" title="十班的冬夜" aria-pressed="false">♪ 播放音乐</button><audio id="music" src="winter.mp3" loop preload="auto"></audio><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">CLASS 10　 /　 CHRISTMAS 2026</div>
-<h1>从安庆出发<em>Merry Christmas</em></h1>
+<h1>从安庆出发<em>圣诞快乐，十班！</em><small>✦　Merry Christmas　✦</small></h1>
 <p>那年夏天，我们在操场上站成几排。<br>这个冬天，把大家去往的城市挂在同一棵树上。</p>
 <div class="stats"><span><b>52</b>人升学</span><span><b>44</b>所院校</span><span><b>26</b>个目的地</span></div>
 </div>
@@ -131,11 +131,11 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 </div></details><span>安庆一中　·　十班　❄</span></footer>
 <div hidden><span class="aqcount"></span><div class="aqlist"></div></div>
-<dialog id="card"><button class="close" aria-label="关闭">×</button><div class="eyebrow">DECEMBER　25　 /　 2026</div><h2>十班的同学们：</h2>
-<p>翻到教室里那张照片，我总会先去找，谁还坐在自己的座位上，谁已经挤到了讲台边。</p>
+<dialog id="card"><button class="close" aria-label="关闭">×</button><div class="eyebrow">DECEMBER　25　 /　 2026</div><h2>十班的同学们，圣诞快乐！</h2>
+<p>今晚，地图上的光点聚成了一棵圣诞树。看着树上的小灯，我又想起晚自习时，整栋教学楼一扇一扇亮起来的窗。</p>
 <p>以前，想知道你过得怎么样，课间回个头就能问。现在得先想想，你那边几点了，今天下雪没有。</p>
 <p>如果你也刚好翻到这里，就给那个坐在你前后桌的人发一句「圣诞快乐」吧。</p>
-<p>愿我们下次见面，还能一开口就笑成一片。</p><em>圣诞快乐，十班。</em></dialog>
+<p>愿我们下次见面，还能一开口就笑成一片。</p><em>愿你平安，也愿我们常相见。</em></dialog>
 </main><script>
 (()=>{
 const root=document.getElementById('aq26'),q=s=>root.querySelector(s),can=q('canvas'),ctx=can.getContext('2d'),sel=q('select'),btn=[...root.querySelectorAll('.maps button')]
@@ -300,20 +300,19 @@ expanded=true;schedule()
 }
 if(location.hash.startsWith('#album='))history.replaceState(null,'',location.pathname+location.search)
 restore();
-const music=q('#music'),pick=q('#pick'),play=q('#play')
-music.volume=.34
-play.onclick=async()=>{
- if(!music.src){pick.click();return}
- if(!music.paused){music.pause();return}
- try{await music.play()}catch{play.textContent='重新选曲';music.removeAttribute('src')}
+const music=q('#music'),play=q('#play')
+music.volume=.32
+let auto=true
+function soundState(){
+ play.textContent=music.paused?'♪ 播放音乐':'Ⅱ 暂停音乐'
+ play.setAttribute('aria-pressed',String(!music.paused))
 }
-pick.onchange=()=>{
- const file=pick.files[0];if(!file)return
- if(music.src)URL.revokeObjectURL(music.src)
- music.src=URL.createObjectURL(file);play.title=file.name;pick.value='';play.onclick()
-}
-music.onplaying=()=>play.textContent='Ⅱ 暂停配乐'
-music.onpause=()=>play.textContent='♪ 播放配乐'
+function startMusic(){music.play().catch(()=>{soundState();if(music.error)play.textContent='♪ 重试音乐'})}
+play.onclick=()=>{auto=false;if(music.paused){if(music.error)music.load();startMusic()}else music.pause()}
+music.onplaying=()=>{auto=false;soundState()}
+music.onpause=soundState
+document.addEventListener('click',e=>{if(auto&&music.paused&&!play.contains(e.target))startMusic()})
+startMusic()
 const tree=q('#tree'),g=tree.getContext('2d'),toggle=q('#switch'),pause=q('#pause')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let paused=reduced,wantTree=true,blend=reduced?1:0,spin=0,time=0,prev=0,drag=null,taps=[],dirty=true
