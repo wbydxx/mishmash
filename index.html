@@ -93,7 +93,7 @@ h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px
 </defs></svg>
 <main id="aq26">
 <header><div class="brand"><svg><use href="#spark"/></svg>安庆一中<span>2026 届 10 班</span></div>
-<nav><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
+<nav><button id="play" title="选择本机音乐循环播放">♪ 选配乐</button><input hidden type="file" id="pick" accept="audio/*"><audio id="music" loop></audio><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">CLASS 10　 /　 CHRISTMAS 2026</div>
@@ -300,9 +300,23 @@ expanded=true;schedule()
 }
 if(location.hash.startsWith('#album='))history.replaceState(null,'',location.pathname+location.search)
 restore();
+const music=q('#music'),pick=q('#pick'),play=q('#play')
+music.volume=.34
+play.onclick=async()=>{
+ if(!music.src){pick.click();return}
+ if(!music.paused){music.pause();return}
+ try{await music.play()}catch{play.textContent='重新选曲';music.removeAttribute('src')}
+}
+pick.onchange=()=>{
+ const file=pick.files[0];if(!file)return
+ if(music.src)URL.revokeObjectURL(music.src)
+ music.src=URL.createObjectURL(file);play.title=file.name;pick.value='';play.onclick()
+}
+music.onplaying=()=>play.textContent='Ⅱ 暂停配乐'
+music.onpause=()=>play.textContent='♪ 播放配乐'
 const tree=q('#tree'),g=tree.getContext('2d'),toggle=q('#switch'),pause=q('#pause')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-let paused=reduced,wantTree=false,blend=0,spin=0,time=0,prev=0,drag=null,taps=[],dirty=true
+let paused=reduced,wantTree=true,blend=reduced?1:0,spin=0,time=0,prev=0,drag=null,taps=[],dirty=true
 let seed=136
 function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
 const snow=Array.from({length:140},()=>[random(),random(),random()])
