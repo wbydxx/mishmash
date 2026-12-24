@@ -130,7 +130,7 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 </div></details><span>安庆一中　·　十班　❄</span></footer>
-<dialog id="destination" aria-labelledby="citytitle"><button class="close" aria-label="关闭">×</button><h2 id="citytitle"></h2><span class="aqcount"></span><div class="aqlist"></div></dialog>
+<div hidden><span class="aqcount"></span><div class="aqlist"></div></div>
 <dialog id="card"><button class="close" aria-label="关闭">×</button><div class="eyebrow">DECEMBER　25　 /　 2026</div><h2>十班的同学们：</h2>
 <p>翻到教室里那张照片，我总会先去找，谁还坐在自己的座位上，谁已经挤到了讲台边。</p>
 <p>以前，想知道你过得怎么样，课间回个头就能问。现在得先想想，你那边几点了，今天下雪没有。</p>
@@ -150,7 +150,7 @@ c.km=Math.round(t*6371)
 c.path=Array.from({length:81},(_,i)=>{let f=i/80,h=1+sin(f*PI)*min(.22,.31*t);return a.map((v,j)=>h*(v*sin(t*(1-f))+b[j]*sin(t*f))/(sin(t)||1))})
 }
 for(let c of [...cities].sort((a,b)=>b.n-a.n))sel.add(new Option(c.name+' · '+c.n+' 人',c.id))
-let windowPositions=[],w,h,r,lon,lat,zoom,mode=0,chosen=1,hits=[],raf=0
+let expanded=false,windowPositions=[],w,h,r,lon,lat,zoom,mode=0,chosen=1,hits=[],raf=0
 function info(){
 let c=cities[chosen];sel.value=chosen
 q('.aqcount').textContent=c.id?'距安庆约 '+c.km.toLocaleString('en-US')+' 公里':'本地升学'
@@ -218,30 +218,62 @@ if(highlight)dot(x,y,s+6,mix(sun,'transparent',30))
 dot(x,y,s+1.4,bg);dot(x,y,s,color)
 visible.push({...c,px:x,py:y,s});hits.push([x,y,c.id])
 }
-let boxes=[],font=w<480?12:13
+const boxes=[],font=w<480?12:13
 ctx.font='500 '+font+'px system-ui, sans-serif';ctx.textBaseline='middle'
-visible.sort((a,b)=>score(b)-score(a))
-function score(c){return c.id===chosen?100:!c.id?90:c.id===25?80:c.n}
-for(let c of visible){
-let {px:x,py:y,id}=c,on=id===chosen||!id
-let label=c.name+' '+c.n,L=ctx.measureText(label).width+14,H=23
-if(zoom<.7&&!on&&id!==25)continue
-for(let [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[1,1],[-1,-1],[1,-2],[-1,2],[1,2],[-1,-2]]){
-let l=x-L/2+dx*(L/2+10),t=y-H/2+dy*23
-if(l<2||t<2||l+L>w-2||t+H>h-2||boxes.some(([a,b,k])=>l<a+k+3&&l+L>a-3&&t<b+H+3&&t+H>b-3)||visible.some(p=>p.id!==id&&p.px>l-5&&p.px<l+L+5&&p.py>t-5&&p.py<t+H+5))continue
-boxes.push([l,t,L]);hits.push([l,t,id,L,H])
-ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(l+L/2,t+H/2);ctx.strokeStyle=on?sun:mix(ink,bg,50);ctx.lineWidth=1;ctx.stroke()
-ctx.fillStyle=on?mix(sun,bg,28):mix(bg,'transparent',92);ctx.beginPath();ctx.roundRect(l,t,L,H,6);ctx.fill();ctx.fillStyle=ink;ctx.fillText(label,l+7,t+H/2);break
+const priority=c=>c.id===chosen?200:!c.id?100:c.id===25?90:c.n
+visible.sort((a,b)=>priority(b)-priority(a))
+const compact=w<510
+for(const c of visible){
+ const {px:x,py:y,id}=c,active=expanded&&id===chosen
+ const header=c.name+' · '+c.n+'人'
+ const names=c.schools.map(([s,n])=>s+' · '+n+'人')
+ const variants=active?[[header,...names,id?'距安庆约 '+c.km+' 公里':'本地升学']]:[[header]]
+ if(zoom<.7&&!active&&id&&id!==25)continue
+ let best=null
+ for(const lines of variants){
+  const L=Math.ceil(max(...lines.map(t=>ctx.measureText(t).width)))+18,H=lines.length*18+10
+  for(let k=0;k<(active?13:4);k++){
+   let gap=12+18*k
+   for(let dx of [1,-1,0])for(let dy of [0,-1,1]){
+    if(!dx&&!dy)continue
+    const l=clamp(x+dx*(L/2+gap)-L/2,5,w-L-5),t=clamp(y+dy*(H/2+gap)-H/2,5,h-H-5)
+    if(boxes.some(b=>l<b.l+b.L+4&&l+L>b.l-4&&t<b.t+b.H+4&&t+H>b.t-4))continue
+    const cover=visible.filter(p=>p.px>l-6&&p.px<l+L+6&&p.py>t-6&&p.py<t+H+6)
+    if(cover.some(p=>p.id===id)||(!active&&cover.length))continue
+    const ex=clamp(x,l,l+L),ey=clamp(y,t,t+H)
+    const cost=hypot(ex-x,ey-y)+cover.length*180+Math.abs((l+L/2-X)*.012)
+    if(!best||cost<best.cost)best={cost,l,t,L,H,lines,ex,ey,x,y,id,active}
+   }
+   if(best&&best.cost<gap+12)break
+  }
+  if(best)break
+ }
+ if(best)boxes.push(best)
 }
+for(const {x,y,ex,ey,active} of boxes){
+ ctx.strokeStyle=active?sun:mix(sea,bg,72);ctx.lineWidth=active?1.8:1
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke()
 }
+for(const {l,t,L,H,id,lines,active} of boxes){
+ hits.push([l,t,id,L,H])
+ ctx.fillStyle=active?'#50391d':'rgba(4,23,34,.94)'
+ ctx.beginPath();ctx.roundRect(l,t,L,H,7);ctx.fill()
+ if(active){ctx.strokeStyle=sun;ctx.lineWidth=1.4;ctx.stroke()}
+ lines.forEach((line,i)=>{ctx.fillStyle=i?ink:active||!id?sun:sea;ctx.fillText(line,l+9,t+14+i*18)})
+}
+if(expanded&&!visible.some(c=>c.id===chosen)){
+ ctx.fillStyle=bg;ctx.fillRect(4,4,Math.min(w-8,260),26)
+ ctx.fillStyle=ink;ctx.fillText('重新选择城市可定位院校',12,17)
+}
+
 }
 function choose(i,focus){
 chosen=i
 if(focus){let c=cities[i];preset(i===25?2:i<6?1:0);if(i>5&&i!==25){lon=(c.x+117)/2;lat=(c.y+30.5)/2;zoom=min(2.05,1.55*w/h+0.55)}}
 info();schedule();save()
 }
-btn.forEach((b,i)=>b.onclick=()=>{preset(i);choose(i===2?25:1,false)})
-sel.onchange=()=>{choose(+sel.value,true);openCity()};q('#inspect').onclick=openCity
+btn.forEach((b,i)=>b.onclick=()=>{expanded=false;preset(i);choose(i===2?25:1,false)})
+sel.onchange=()=>{choose(+sel.value,true);openCity()};q('#inspect').onclick=()=>{choose(chosen,true);openCity()}
 let pointers=new Map(),moved=false,start,dist=()=>{let [a,b]=pointers.values();return hypot(a[0]-b[0],a[1]-b[1])}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY];pointers.set(e.pointerId,start);moved=pointers.size>1}
 can.onpointermove=e=>{
@@ -258,15 +290,13 @@ pointers.delete(e.pointerId)
 if(!moved){
 let x=e.offsetX,y=e.offsetY,best=14,found=-1
 for(let [a,b,id,L,H] of hits){if(L){if(x>=a&&x<=a+L&&y>=b&&y<=b+H){found=id;break}}else{let d=hypot(x-a,y-b);if(d<best){best=d;found=id}}}
-if(found>=0){choose(found,false);openCity()}
+if(found>=0){expanded=found!==chosen||!expanded;choose(found,false)}else{expanded=false;schedule()}
 }
 save()
 }
 can.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0015),.4,16);schedule();save()}
 function openCity(){
-const c=cities[chosen]
-q('#destination h2').textContent=c.name+' · '+c.n+' 人'
-q('#destination').showModal()
+expanded=true;schedule()
 }
 if(location.hash.startsWith('#album='))history.replaceState(null,'',location.pathname+location.search)
 restore();
@@ -335,7 +365,7 @@ function drawScene(){
  const gradient=g.createRadialGradient(x-size*.32,y-size*.45,0,x,y,size)
  gradient.addColorStop(0,'#fff');gradient.addColorStop(.42,colors[k]);gradient.addColorStop(1,k===6?'#b52e33':k===2?'#008374':'#b68332')
  g.beginPath();g.arc(x,y,size,0,2*PI);g.fillStyle=gradient;g.fill()
- if(q('#destination').open&&chosen===c.id){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
+ if(expanded&&chosen===c.id){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  taps.push({x,y,id:c.id})
  }
  g.globalAlpha=f;star(X,top+L*.025,L*.056*(1+.04*sin(time*2)))
@@ -371,7 +401,7 @@ tree.onpointercancel=()=>drag=null
 tree.onpointerup=e=>{
  if(drag&&hypot(e.clientX-drag.init,e.clientY-drag.y)<8){
  const x=e.offsetX,y=e.offsetY;{const p=taps.filter(t=>t.id!==undefined).map(t=>({...t,d:hypot(t.x-x,t.y-y)})).sort((a,b)=>a.d-b.d)[0]
- if(p&&p.d<20){choose(p.id,true);openCity();dirty=true}}
+ if(p&&p.d<20){wantTree=false;ui();choose(p.id,true);openCity();dirty=true}}
  }
  drag=null
 }
