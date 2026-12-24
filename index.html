@@ -47,17 +47,17 @@ canvas:active{cursor:grabbing}
 .row{flex-wrap:wrap;gap:10px}
 select,input{padding:9px 14px;border:1px solid #47717a;border-radius:12px;background:#0c2933}
 .aqcount,.aqlist{color:#bad0d5}.aqlist{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:12px}
-#album{border-top:1px solid var(--rule);padding:50px 0 60px}
+
 h2{font-size:clamp(26px,3vw,42px);font-weight:500;letter-spacing:.045em;margin-top:7px}
 .shelf{margin:18px 0 30px;flex-wrap:wrap;gap:12px}.shelf p{margin-right:auto;color:var(--pale)}
 #upload,#refresh{padding:9px 18px;font-size:14px}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.photos button{text-align:left;background:#eae4d6;color:#153641;padding:9px;border-radius:3px;transition:transform .25s}
-.photos button:hover{transform:translateY(-5px) rotate(-1deg)}
-.photos button:first-child{grid-column:span 2;grid-row:span 2}
-.photos img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
-.photos button:first-child img{height:calc(100% - 43px);aspect-ratio:auto;min-height:165px}
-.photos span{display:block;margin:9px 5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:16px/1.7 'KaiTi',serif}
+
+
+
+
+
+
+
 footer{border-top:1px solid var(--rule);padding:24px 0 50px;align-items:start;font-size:13px;color:var(--pale)}
 details{max-width:76%;overflow-wrap:anywhere}summary{cursor:pointer}
 dialog{color:inherit;background:#0c2834;border:1px solid #547076;border-radius:22px;width:min(94%,540px);padding:42px 32px;overflow:auto;max-height:92dvh}
@@ -74,35 +74,18 @@ dialog p{margin:16px 0}
 #remove{position:absolute;top:14px;left:12px;background:#071f2c;border-radius:30px;padding:6px 15px}
 form{display:grid;gap:12px}form input{width:100%;margin-top:5px}#preview{max-height:30dvh;max-width:100%;margin:auto}form button{justify-content:center}#feedback{margin:0;color:var(--gold)}
 [hidden]{display:none!important}
-@media(max-width:950px){.hero{grid-template-columns:46% 54%}.stats{gap:12px}.actions{gap:14px}#switch{padding:12px 16px}.copy p{font-size:14px}.stage{height:460px}.photos{gap:13px}}
+@media(max-width:950px){.hero{grid-template-columns:46% 54%}.stats{gap:12px}.actions{gap:14px}#switch{padding:12px 16px}.copy p{font-size:14px}.stage{height:460px}}
 @media(max-width:760px){
 header{height:68px}nav,.brand{gap:9px;font-size:14px}.brand svg{width:24px}.brand span{font-size:12px;padding-left:9px;letter-spacing:0}#pause{width:32px;height:32px}
 .hero{display:flex;flex-direction:column;padding:28px 0;min-height:auto}.copy,.scene,.actions,.city{width:100%;text-align:center;align-self:center}.actions{order:3;justify-content:center;margin-top:14px}.city{order:4;margin:18px 0 0}.aqlist,.row,.stats{justify-content:center}.stage{height:clamp(325px,108vw,495px)}
 h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px}.copy p{display:none}.stats{margin:12px 0 0;font-size:13px;gap:16px}.stats b{font-size:21px}
-.below{height:auto;font-size:13px}#album{padding:30px 0}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos button{padding:5px}.photos button:first-child{grid-row:span 1}.photos button:first-child img{aspect-ratio:1.78;height:auto;min-height:0}.photos span{font-size:14px;margin:6px 2px}
+.below{height:auto;font-size:13px}
 .shelf p{width:100%;font-size:14px}footer{flex-direction:column}details{max-width:100%}dialog{padding:48px 20px 28px}}
 @media(max-width:400px){.brand svg{display:none}.brand{letter-spacing:0}.stats{gap:9px}.actions{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 @media(min-width:761px){.hero{grid-template-rows:minmax(0,1fr) auto minmax(130px,.55fr)}.copy{padding-top:20px}.scene{align-self:center}.hero:has(.city[hidden]) .copy,.hero:has(.city[hidden]) .actions{transform:translateY(30px)}}
-#memory,.atlas .aqlist,.atlas .copy p,.atlas .copy em,.atlas #letter{display:none}
-.atlas #memory:not([hidden]){display:block;width:min(94%,244px);background:#fff1da;color:#1e383c;padding:6px 6px 9px;border-radius:4px;transform:rotate(-2deg);font-size:13px;margin:24px 0 0}
-#memory img{width:100%;aspect-ratio:1.7;object-fit:cover;display:block;margin-bottom:6px}
-.atlas .hero{grid-template-columns:24% 76%;grid-template-rows:auto auto auto auto;align-content:center}
-.atlas .scene{grid-row:1/5}
-.atlas .stage{height:clamp(580px,54vw,790px)}
-.atlas .copy h1{font-size:clamp(28px,3vw,44px);margin:12px 0}
-.atlas .stats{margin:0;gap:5px 12px;font-size:13px}
-.atlas .stats b{font-size:19px}
-.atlas .actions{margin-top:20px}
-.atlas .city{grid-row:3}.atlas .row{flex-direction:column;align-items:start}
-.atlas .eyebrow{font-size:10px}
-@media(max-width:760px){
-.atlas .copy{display:none}.atlas .stage{height:clamp(460px,70svh,650px)}
-.atlas .actions{order:4}.atlas .city{order:3}.atlas .row{flex-direction:row;justify-content:center;align-items:center}
-.atlas #memory:not([hidden]){order:5;width:88%;transform:none;margin-top:20px}
-.atlas .hero{padding-top:10px}}
-</style></head>
+.city{align-self:start}.city button{color:var(--gold);padding:10px}#destination{max-width:410px}#destination h2{font-size:28px;margin:0 0 6px}#destination .aqlist{display:grid;gap:0;margin-bottom:0;color:var(--foreground)}#destination .aqlist span{padding:10px 0;border-top:1px solid var(--rule)}@media(min-width:761px){.hero{grid-template-rows:auto auto auto;align-content:center}}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="spark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.35"><path id="arm" d="M20 1v38M14 6l6 6 6-6M14 34l6-6 6 6"/><use href="#arm" transform="rotate(60 20 20)"/><use href="#arm" transform="rotate(120 20 20)"/></g></symbol>
@@ -110,7 +93,7 @@ h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px
 </defs></svg>
 <main id="aq26">
 <header><div class="brand"><svg><use href="#spark"/></svg>安庆一中<span>2026 届 10 班</span></div>
-<nav><a href="#album" id="albumlink">班级相册</a><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
+<nav><button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button></nav></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">CLASS 10　 /　 CHRISTMAS 2026</div>
@@ -128,14 +111,8 @@ h1{font-size:40px;margin:10px 0 9px}h1 em{font-size:27px}.eyebrow{font-size:10px
 <div class="below"><span id="hint">拖动旋转 · 点亮彩球查看去向</span>
 <div class="maps" hidden><button>国内</button><button>安徽</button><button>全球</button></div></div>
 </div>
-<button id="memory" hidden><img alt=""><span></span></button><div class="city" hidden><div class="row"><select aria-label="查看目的地"></select><span class="aqcount"></span></div><div class="aqlist" aria-live="polite"></div></div>
+<div class="city" hidden><div class="row"><select aria-label="查看目的地"></select><button id="inspect">查看院校</button></div></div>
 </section>
-<section id="album"><div class="sectiontitle"><div><div class="eyebrow">OUR SUMMER　 /　 2026</div><h2>我们的班级相册</h2></div><span><span id="total"></span></span></div>
-<div class="shelf"><p id="status" role="status">正在打开相册…</p><button id="upload" hidden>＋ 上传照片</button><button id="copy" hidden>复制班级链接</button><button id="refresh" hidden>刷新相册</button></div>
-<div class="photos"></div>
-<dialog id="uploadbox"><button class="close" aria-label="关闭">×</button><h2>给树上添张照片</h2>
-<p>照片会展示给所有持有完整链接的人。请确认照片中的人同意分享。</p>
-<form><label class="pick">选择一张照片<input type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="preview" hidden alt="待上传的照片"><input name="caption" maxlength="30" placeholder="给照片写一句话（选填）" aria-label="照片配文"><p id="feedback" role="status"></p><button type="submit">挂上圣诞树</button></form></dialog></section>
 <footer><details><summary>去向统计与地图来源</summary>
 全班 57 人。复读 3 人（含标注复读的湖南农业大学、辽宁工程技术大学各 1 人），留级 1 人，未知 1 人。按表中院校名称归类，多校区学校按校本部或代表校区所在城市估算。安徽视角仅显示省内去向，国内视角仅显示境内去向。安庆含本地升学 1 人。弧线表示去向，距离为城市间球面直线距离估算。<br>
 省市轮廓取自阿里云 DataV Areas v3，全球陆地取自 Natural Earth 4.1.0 · world-atlas 2.0.2。仅作去向示意。
@@ -153,7 +130,7 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 </div></details><span>安庆一中　·　十班　❄</span></footer>
-<dialog id="viewer"><button id="remove" hidden>撤回照片</button><button class="close" aria-label="关闭">×</button><img alt=""><div class="controls"><button aria-label="上一张">‹</button><span aria-live="polite"></span><button aria-label="下一张">›</button></div></dialog>
+<dialog id="destination" aria-labelledby="citytitle"><button class="close" aria-label="关闭">×</button><h2 id="citytitle"></h2><span class="aqcount"></span><div class="aqlist"></div></dialog>
 <dialog id="card"><button class="close" aria-label="关闭">×</button><div class="eyebrow">DECEMBER　25　 /　 2026</div><h2>十班的同学们：</h2>
 <p>翻到教室里那张照片，我总会先去找，谁还坐在自己的座位上，谁已经挤到了讲台边。</p>
 <p>以前，想知道你过得怎么样，课间回个头就能问。现在得先想想，你那边几点了，今天下雪没有。</p>
@@ -175,19 +152,19 @@ c.path=Array.from({length:81},(_,i)=>{let f=i/80,h=1+sin(f*PI)*min(.22,.31*t);re
 for(let c of [...cities].sort((a,b)=>b.n-a.n))sel.add(new Option(c.name+' · '+c.n+' 人',c.id))
 let windowPositions=[],w,h,r,lon,lat,zoom,mode=0,chosen=1,hits=[],raf=0
 function info(){
-let c=cities[chosen];sel.value=chosen;if(root.dataset.ready)updateMemory()
+let c=cities[chosen];sel.value=chosen
 q('.aqcount').textContent=c.id?'距安庆约 '+c.km.toLocaleString('en-US')+' 公里':'本地升学'
 q('.aqlist').replaceChildren(...c.schools.map(([name,n])=>{let el=document.createElement('span');el.textContent=name+'  × '+n;return el}))
 btn.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
 }
 function save(){}
 function preset(i){
-mode=i;[lon,lat,zoom]=[[113,34,1.53],[117.2,31.86,7.3],[62,42,.462]][i]
+mode=i;[lon,lat,zoom]=[[113,34,1.46],[117.2,31.86,7.3],[62,42,.462]][i]
 }
 function restore(s){
 let v=s?.privateContent
 if(v&&cities[v.chosen]&&btn[v.mode]&&[v.zoom,v.lon,v.lat].every(Number.isFinite))({lon,lat,zoom,mode,chosen}=v)
-else {preset(0);chosen=1}
+else {preset(2);chosen=25}
 info();paint()
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
@@ -241,54 +218,22 @@ if(highlight)dot(x,y,s+6,mix(sun,'transparent',30))
 dot(x,y,s+1.4,bg);dot(x,y,s,color)
 visible.push({...c,px:x,py:y,s});hits.push([x,y,c.id])
 }
-const boxes=[],font=w<480?12:13
+let boxes=[],font=w<480?12:13
 ctx.font='500 '+font+'px system-ui, sans-serif';ctx.textBaseline='middle'
-const priority=c=>c.id===chosen?200:!c.id?100:c.id===25?90:c.n
-visible.sort((a,b)=>priority(b)-priority(a))
-const compact=w<510
-for(const c of visible){
- const {px:x,py:y,id}=c,active=id===chosen
- const header=c.name+' · '+c.n+'人'
- const names=c.schools.map(([s,n])=>s+(n>1?' ×'+n:''))
- const variants=active?[[header,...names]]:[[header,...names],[header,names[0]+(names.length>1?' 等'+names.length+'所':'')],[header]]
- if(zoom<.7&&!active&&id&&id!==25)continue
- let best=null
- for(const lines of variants){
-  const L=Math.ceil(max(...lines.map(t=>ctx.measureText(t).width)))+18,H=lines.length*18+10
-  for(let k=0;k<(active?13:4);k++){
-   let gap=12+18*k
-   for(let dx of [1,-1,0])for(let dy of [0,-1,1]){
-    if(!dx&&!dy)continue
-    const l=clamp(x+dx*(L/2+gap)-L/2,5,w-L-5),t=clamp(y+dy*(H/2+gap)-H/2,5,h-H-5)
-    if(boxes.some(b=>l<b.l+b.L+4&&l+L>b.l-4&&t<b.t+b.H+4&&t+H>b.t-4))continue
-    const cover=visible.filter(p=>p.px>l-6&&p.px<l+L+6&&p.py>t-6&&p.py<t+H+6)
-    if(cover.some(p=>p.id===id)||(!active&&cover.length))continue
-    const ex=clamp(x,l,l+L),ey=clamp(y,t,t+H)
-    const cost=hypot(ex-x,ey-y)+cover.length*180+Math.abs((l+L/2-X)*.012)
-    if(!best||cost<best.cost)best={cost,l,t,L,H,lines,ex,ey,x,y,id,active}
-   }
-   if(best&&best.cost<gap+12)break
-  }
-  if(best)break
- }
- if(best)boxes.push(best)
+visible.sort((a,b)=>score(b)-score(a))
+function score(c){return c.id===chosen?100:!c.id?90:c.id===25?80:c.n}
+for(let c of visible){
+let {px:x,py:y,id}=c,on=id===chosen||!id
+let label=c.name+' '+c.n,L=ctx.measureText(label).width+14,H=23
+if(zoom<.7&&!on&&id!==25)continue
+for(let [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[1,1],[-1,-1],[1,-2],[-1,2],[1,2],[-1,-2]]){
+let l=x-L/2+dx*(L/2+10),t=y-H/2+dy*23
+if(l<2||t<2||l+L>w-2||t+H>h-2||boxes.some(([a,b,k])=>l<a+k+3&&l+L>a-3&&t<b+H+3&&t+H>b-3)||visible.some(p=>p.id!==id&&p.px>l-5&&p.px<l+L+5&&p.py>t-5&&p.py<t+H+5))continue
+boxes.push([l,t,L]);hits.push([l,t,id,L,H])
+ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(l+L/2,t+H/2);ctx.strokeStyle=on?sun:mix(ink,bg,50);ctx.lineWidth=1;ctx.stroke()
+ctx.fillStyle=on?mix(sun,bg,28):mix(bg,'transparent',92);ctx.beginPath();ctx.roundRect(l,t,L,H,6);ctx.fill();ctx.fillStyle=ink;ctx.fillText(label,l+7,t+H/2);break
 }
-for(const {x,y,ex,ey,active} of boxes){
- ctx.strokeStyle=active?sun:mix(sea,bg,72);ctx.lineWidth=active?1.8:1
- ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke()
 }
-for(const {l,t,L,H,id,lines,active} of boxes){
- hits.push([l,t,id,L,H])
- ctx.fillStyle=active?'#50391d':'rgba(4,23,34,.94)'
- ctx.beginPath();ctx.roundRect(l,t,L,H,7);ctx.fill()
- if(active){ctx.strokeStyle=sun;ctx.lineWidth=1.4;ctx.stroke()}
- lines.forEach((line,i)=>{ctx.fillStyle=i?ink:active||!id?sun:sea;ctx.fillText(line,l+9,t+14+i*18)})
-}
-if(!visible.some(c=>c.id===chosen)){
- ctx.fillStyle=bg;ctx.fillRect(4,4,Math.min(w-8,260),26)
- ctx.fillStyle=ink;ctx.fillText('重新选择城市可定位院校',12,17)
-}
-
 }
 function choose(i,focus){
 chosen=i
@@ -296,7 +241,7 @@ if(focus){let c=cities[i];preset(i===25?2:i<6?1:0);if(i>5&&i!==25){lon=(c.x+117)
 info();schedule();save()
 }
 btn.forEach((b,i)=>b.onclick=()=>{preset(i);choose(i===2?25:1,false)})
-sel.onchange=()=>choose(+sel.value,true)
+sel.onchange=()=>{choose(+sel.value,true);openCity()};q('#inspect').onclick=openCity
 let pointers=new Map(),moved=false,start,dist=()=>{let [a,b]=pointers.values();return hypot(a[0]-b[0],a[1]-b[1])}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY];pointers.set(e.pointerId,start);moved=pointers.size>1}
 can.onpointermove=e=>{
@@ -313,15 +258,21 @@ pointers.delete(e.pointerId)
 if(!moved){
 let x=e.offsetX,y=e.offsetY,best=14,found=-1
 for(let [a,b,id,L,H] of hits){if(L){if(x>=a&&x<=a+L&&y>=b&&y<=b+H){found=id;break}}else{let d=hypot(x-a,y-b);if(d<best){best=d;found=id}}}
-if(found>=0)choose(found,false)
+if(found>=0){choose(found,false);openCity()}
 }
 save()
 }
 can.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0015),.4,16);schedule();save()}
+function openCity(){
+const c=cities[chosen]
+q('#destination h2').textContent=c.name+' · '+c.n+' 人'
+q('#destination').showModal()
+}
+if(location.hash.startsWith('#album='))history.replaceState(null,'',location.pathname+location.search)
 restore();
 const tree=q('#tree'),g=tree.getContext('2d'),toggle=q('#switch'),pause=q('#pause')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-let paused=reduced,wantTree=true,blend=reduced?1:0,spin=0,time=0,prev=0,drag=null,taps=[],pics=[],thumbs=[],current=0,dirty=true
+let paused=reduced,wantTree=false,blend=0,spin=0,time=0,prev=0,drag=null,taps=[],dirty=true
 let seed=136
 function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
 const snow=Array.from({length:140},()=>[random(),random(),random()])
@@ -384,18 +335,11 @@ function drawScene(){
  const gradient=g.createRadialGradient(x-size*.32,y-size*.45,0,x,y,size)
  gradient.addColorStop(0,'#fff');gradient.addColorStop(.42,colors[k]);gradient.addColorStop(1,k===6?'#b52e33':k===2?'#008374':'#b68332')
  g.beginPath();g.arc(x,y,size,0,2*PI);g.fillStyle=gradient;g.fill()
- if(!q('.city').hidden&&chosen===c.id){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
+ if(q('#destination').open&&chosen===c.id){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  taps.push({x,y,id:c.id})
  }
  g.globalAlpha=f;star(X,top+L*.025,L*.056*(1+.04*sin(time*2)))
- if(f>.7)thumbs.slice(0,5).forEach((img,i)=>{
- if(!img||!img.complete||!img.naturalWidth)return
- let [dx,dy]=[[-.145,.36],[.185,.48],[-.245,.65],[.26,.78],[-.065,.87]][i]
- let x=X+dx*L+sin(spin*1.6+i)*L*.02,y=top+dy*L+cos(spin*2+i)*5,s=L*.165
- g.save();g.globalAlpha=(f-.7)/.3;g.translate(x,y);g.rotate((i%2?1:-1)*.135+.04*sin(time+i))
- g.fillStyle='#fff3d6';g.shadowColor='#0009';g.shadowBlur=9;g.fillRect(-s/2-3,-s*.34-3,s+6,s*.68+10);g.shadowBlur=0
- g.drawImage(img,-s/2,-s*.34,s,s*.68);g.restore();taps.push({x,y,photo:i,s})
- })
+
  g.globalAlpha=1
 }
 function tick(now){
@@ -410,12 +354,12 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 function ui(){
- root.classList.toggle('atlas',!wantTree);tree.style.pointerEvents=wantTree?'auto':'none'
+ pause.hidden=!wantTree;tree.style.pointerEvents=wantTree?'auto':'none'
  tree.setAttribute('aria-hidden',String(!wantTree));can.setAttribute('aria-hidden',String(wantTree))
  toggle.querySelector('span').textContent=wantTree?'展开去向地图':'点亮圣诞树'
  toggle.querySelector('use').setAttribute('href',wantTree?'#globe':'#spark')
  q('.maps').hidden=wantTree;q('.city').hidden=wantTree
- q('#hint').textContent=wantTree?'拖动旋转 · 点击彩球查看去向':'点击城市看全部院校 · 双指或滚轮缩放'
+ q('#hint').textContent=wantTree?'拖动旋转 · 点击彩球查看去向':'点击城市查看院校 · 滚轮或双指缩放'
  pause.textContent=paused?'▶':'Ⅱ';pause.title=paused?'播放动画':'暂停动画';pause.setAttribute('aria-label',pause.title)
  dirty=true
 }
@@ -426,10 +370,8 @@ tree.onpointermove=e=>{if(drag){spin+=(e.clientX-drag.x)*.012;drag.x=e.clientX;d
 tree.onpointercancel=()=>drag=null
 tree.onpointerup=e=>{
  if(drag&&hypot(e.clientX-drag.init,e.clientY-drag.y)<8){
- const x=e.offsetX,y=e.offsetY,near=taps.slice().reverse().find(p=>p.s&&Math.abs(p.x-x)<p.s*.55&&Math.abs(p.y-y)<p.s*.44)
- if(near)show(near.photo)
- else{const p=taps.filter(t=>t.id!==undefined).map(t=>({...t,d:hypot(t.x-x,t.y-y)})).sort((a,b)=>a.d-b.d)[0]
- if(p&&p.d<20){q('.city').hidden=false;choose(p.id,true);dirty=true}}
+ const x=e.offsetX,y=e.offsetY;{const p=taps.filter(t=>t.id!==undefined).map(t=>({...t,d:hypot(t.x-x,t.y-y)})).sort((a,b)=>a.d-b.d)[0]
+ if(p&&p.d<20){choose(p.id,true);openCity();dirty=true}}
  }
  drag=null
 }
@@ -441,123 +383,6 @@ for(let el of root.querySelectorAll('dialog')){
  el.querySelector('.close').onclick=()=>el.close()
  el.onclick=e=>{if(e.target===el&&e.target.getBoundingClientRect().top>e.clientY)el.close()}
 }
-q('#albumlink').onclick=e=>{e.preventDefault();q('#album').scrollIntoView({behavior:reduced?'instant':'smooth'})}
-
-
-const viewer=q('#viewer'),box=q('#uploadbox'),form=q('form'),statusLine=q('#status'),photos=q('.photos')
-const api='https://anqing-ten-winter-2026.tintedcone33.chatgpt.site/album/'
-const token=new URLSearchParams(location.hash.slice(1)).get('album')
-const access={'X-Album':token}
-const messages={403:'相册链接不完整或已失效。',409:'这张照片已经在相册里啦。',413:'照片太大了，请换一张。',507:'相册已满，请先撤回一些照片。'}
-async function request(path='',opts={}){
- const res=await fetch(api+path,{cache:'no-store',referrerPolicy:'no-referrer',...opts,headers:{...access,...opts.headers},signal:AbortSignal.timeout(60000)})
- if(!res.ok)throw Error(messages[res.status]||'暂时无法访问相册，请稍后重试。')
- return res
-}
-let secret=''
-try{secret=localStorage.getItem('ten-owner')||crypto.randomUUID();localStorage.setItem('ten-owner',secret)}catch{secret=crypto.randomUUID()}
-let mine=new Set()
-try{mine=new Set(JSON.parse(localStorage.getItem('ten-ids')||'[]'))}catch{}
-function remember(){try{localStorage.setItem('ten-ids',JSON.stringify([...mine]))}catch{}}
-function show(i){
- current=(i+pics.length)%pics.length
- const pic=pics[current],img=viewer.querySelector('img')
- img.src=thumbs[current].src;img.alt=pic.title
- q('.controls span').textContent=(current+1)+' / '+pics.length+'　'+pic.title
- q('#remove').hidden=!mine.has(pic.id)
- if(!viewer.open)viewer.showModal()
-}
-q('.controls button').onclick=()=>show(current-1)
-q('.controls button:last-child').onclick=()=>show(current+1)
-viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
-let touchX=0
-viewer.ontouchstart=e=>touchX=e.touches[0].clientX
-viewer.ontouchend=e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>54)show(current-Math.sign(dx))}
-const cache=new Map()
-const memory=q('#memory')
-root.dataset.ready='true'
-function updateMemory(){
- const loaded=thumbs.map((img,i)=>img.complete&&img.naturalWidth?i:-1).filter(i=>i>=0)
- memory.hidden=!loaded.length
- if(!loaded.length)return
- const i=loaded[chosen%loaded.length]
- memory.querySelector('img').src=thumbs[i].src
- memory.querySelector('span').textContent='十班回忆  /  '+pics[i].title
- memory.onclick=()=>show(i)
-}
-
-let fetching=false
-async function refresh(){
- if(fetching)return
- fetching=true;q('#upload').disabled=true;q('#refresh').disabled=true
- statusLine.textContent='正在翻开相册…'
- try{
- const list=await(await request()).json()
- const valid=new Set(list.map(x=>x.id))
- for(const [id,url] of cache)if(!valid.has(id)){URL.revokeObjectURL(url);cache.delete(id)}
- pics=list.map(pic=>({...pic,title:decodeURIComponent(pic.caption)||'十班的回忆'}))
- photos.replaceChildren();thumbs=[];updateMemory();dirty=true
- q('#upload').hidden=false;q('#copy').hidden=false
- q('#total').textContent=pics.length+' 张照片'
- statusLine.textContent='点击树上的照片或下方相片放大，左右翻看。'
- let cursor=0
- async function load(){
- while(cursor<pics.length){
- let i=cursor++,pic=pics[i]
- try{
- if(!cache.has(pic.id)){const blob=await(await request(pic.id)).blob();cache.set(pic.id,URL.createObjectURL(blob))}
- thumbs[i].src=cache.get(pic.id)
- }catch{statusLine.textContent='有照片未能加载，请刷新相册。'}
- }}
- pics.forEach((pic,i)=>{
- const b=document.createElement('button'),img=new Image(),label=document.createElement('span')
- img.alt=pic.title;img.onload=()=>{dirty=true;b.disabled=false;updateMemory()}
- b.disabled=true;label.textContent=pic.title;thumbs.push(img)
- b.append(img,label);b.onclick=()=>show(i);photos.append(b)
- })
- await Promise.all(Array.from({length:4},load))
- }catch(e){statusLine.textContent=e.message==='Failed to fetch'?'相册连接失败，请检查网络后重试。':e.message}
- finally{fetching=false;q('#upload').disabled=false;q('#refresh').disabled=false}
-}
-q('#refresh').onclick=refresh; q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);statusLine.textContent='已复制，持有链接的人可以查看和上传照片。'}catch{prompt('请复制完整链接',location.href)}}
-q('#remove').onclick=async()=>{
- const id=pics[current].id
- if(!mine.has(id)||!confirm('确定从班级相册中撤回这张照片吗？'))return
- try{await request(id,{method:'DELETE',headers:{'X-Remove':secret}});mine.delete(id);remember();viewer.close();await refresh()}catch(e){alert(e.message)}
-}
-let jpeg=null,url='',seq=0
-const picker=form.querySelector('[type=file]'),submit=form.querySelector('button'),feedback=q('#feedback')
-q('#upload').onclick=()=>{
- form.reset();jpeg=null;submit.disabled=true;feedback.textContent='支持 JPG、PNG、WebP，最大 15 MB。可在本浏览器撤回。';q('#preview').hidden=true;box.showModal()
-}
-picker.onchange=async()=>{
- const file=picker.files[0],n=++seq
- jpeg=null;submit.disabled=true;q('#preview').hidden=true
- if(!file)return
- if(file.size>15*1024**2||!['image/jpeg','image/png','image/webp'].includes(file.type)){feedback.textContent='请选择 15 MB 以内的 JPG、PNG 或 WebP 照片。';return}
- try{
- const img=await createImageBitmap(file),scale=min(1,1800/max(img.width,img.height)),cv=document.createElement('canvas')
- cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale)
- const pen=cv.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,cv.width,cv.height);pen.drawImage(img,0,0,cv.width,cv.height);img.close()
- const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86))
- if(seq!==n)return
- if(!blob||blob.size>3500000)throw Error()
- jpeg=blob;URL.revokeObjectURL(url);url=URL.createObjectURL(blob);q('#preview').src=url;q('#preview').hidden=false
- feedback.textContent='上传前已去除原照片的定位等文件信息。';submit.disabled=false
- }catch{feedback.textContent='无法处理这张照片，请换一张试试。'}
-}
-form.onsubmit=async e=>{
- e.preventDefault();if(!jpeg)return
- submit.disabled=true;picker.disabled=true;feedback.textContent='正在上传…'
- try{
- const result=await(await request('?caption='+encodeURIComponent(form.elements.caption.value.trim()),{method:'POST',headers:{'X-Remove':secret},body:jpeg})).json()
- mine.add(result.id);remember();box.close();await refresh()
- }catch(e){feedback.textContent=e.message;submit.disabled=false}
- finally{picker.disabled=false}
-}
-if(token&&/^[a-f0-9]{48}$/.test(token)){q('#refresh').hidden=false;refresh()}
-else statusLine.textContent='用班级分享的完整链接打开，即可查看和上传照片。'
-
 
 })()</script></body></html>
 
